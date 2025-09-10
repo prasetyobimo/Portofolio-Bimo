@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Projects</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <h1>My Portfolio</h1>
+    <button class="menu-toggle">☰</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button id="theme-toggle">🌙</button>
+  </nav>
+
+  <main>
+  <section class="projects">
+    <h2>My Projects</h2>
+    <div class="project-list">
+      
+      <!-- Project 1 -->
+      <div class="project-card">
+        <img src="Reserch.jpg" alt="Leather Research">
+        <h3>Leather Suede Research</h3>
+        <p>
+          <strong>Penelitian mengenai PENGARUH PENAMBAHAN BAHAN <em>RETALIN NZ</em> TERHADAP KUAT TARIK PADA KULIT SAPI <em>SPLIT</em> ARTIKEL <em>SUEDE</em> DI PT SUN LEE JAYA.
+          Fokus pada uji standar kualitas industri.</strong>
+        </p>
+        <a href="Fulltext_2025_TPK_2201013_Bimo Prasetyo.jpg.pdf" target="_blank">Lihat Detail</a>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <h3>Video Editing Project</h3>
+        <video width="100%" height="180" controls>
+          <source src="Editing SMK.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+        <p>
+          <strong>Dokumentasi kegiatan <em>Class Meet</em> yang diedit menggunakan <em>CapCut</em>.</strong>
+        </p>
+      </div>
+
+
+      <!-- Project dengan Slider -->
+        <div class="project-card">
+          <h3>Leather Processing Steps</h3>
+
+          <div class="slider">
+            <img src="Dokumentasi pelatihan.jpg" class="slide active">
+            <img src="Dokumentasi 3.jpg" class="slide">
+            <img src="Dokumentasi 2.jpg" class="slide">
+            <img src="Sertifikat Pelatihan Bimo.jpg" class="slide">
+
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+          </div>
+
+          <p>
+            <strong>Dokumentasi Pelatihan Pemanfaatan Limbah Fleshing Untuk Produk Pupuk Organik.</strong>
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript Auto-Slide -->
+  <script>
+    const sliders = document.querySelectorAll('.slider');
+    sliders.forEach(slider => {
+      const slides = slider.querySelectorAll('.slide');
+      const prev = slider.querySelector('.prev');
+      const next = slider.querySelector('.next');
+      let current = 0;
+
+      function showSlide(index) {
+        slides.forEach((s, i) => s.classList.remove('active'));
+        slides[index].classList.add('active');
+      }
+
+      prev.addEventListener('click', () => {
+        current = (current - 1 + slides.length) % slides.length;
+        showSlide(current);
+      });
+
+      next.addEventListener('click', () => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+      });
+
+      // Auto-slide setiap 2 detik
+      setInterval(() => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+      }, 2000);
+
+      showSlide(current);
+    });
+  </script>
+
+</body>
+</html>
+
+  <footer>
+    <p>© 2025 Bimo Prasetyo. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
